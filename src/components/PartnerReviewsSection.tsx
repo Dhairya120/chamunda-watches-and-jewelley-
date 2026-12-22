@@ -1,10 +1,13 @@
+import Image from "next/image";
 import { Star } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { assetSrc } from "@/lib/assets";
 
 interface ReviewItem {
   name: string;
   role: string;
   quote: string;
+  avatar: string;
 }
 
 const COLUMN_ONE: ReviewItem[] = [
@@ -13,18 +16,21 @@ const COLUMN_ONE: ReviewItem[] = [
     role: "Wholesale Trade Partner (12+ Lots)",
     quote:
       "The diamond-cut cross-hatch finish on Chamunda's 925 silver chains turns immediately on our display counter. Every pouch arrives sealed, accurately weighed, and hallmarked.",
+    avatar: "/images/avatars/rajeshwari.jpg",
   },
   {
     name: "Devansh Shah · Ahmedabad",
     role: "Verified Collector",
     quote:
       "Ordered the 22-inch signature silver chain—the facets catch light effortlessly and the S-hook clasp feels solid and comfortable for daily wear.",
+    avatar: "/images/avatars/devansh.jpg",
   },
   {
     name: "Mahalaxmi Silver House · Jaipur",
     role: "Showroom Partner",
     quote:
       "Transparent gram weights and clean GST billing make restocking silver chains effortless for our regional counters.",
+    avatar: "/images/avatars/mahalaxmi.jpg",
   },
 ];
 
@@ -34,18 +40,21 @@ const COLUMN_TWO: ReviewItem[] = [
     role: "Verified Collector",
     quote:
       "Bought the 22-inch signature silver chain alongside the Ivory Dial timepiece. The cream-and-gold presentation feels genuinely bespoke—zero tarnish even after months of wear.",
+    avatar: "/images/avatars/aarav.jpg",
   },
   {
     name: "Shree Ambika Ornaments · Vadodara",
     role: "Retail Partner",
     quote:
       "Chamunda's 10-piece assorted silver chain box sold out within ten days on our front counter. Customers specifically love the cross-hatched diamond cut.",
+    avatar: "/images/avatars/ambika.jpg",
   },
   {
     name: "Vikramaditya Kapoor · New Delhi",
     role: "Timepiece Collector",
     quote:
       "The Sovereign Emerald fluted watch looks twice its price on the wrist—matches the warm gold aesthetic of the house crest beautifully.",
+    avatar: "/images/avatars/vikramaditya.jpg",
   },
 ];
 
@@ -55,18 +64,21 @@ const COLUMN_THREE: ReviewItem[] = [
     role: "Master Retailer",
     quote:
       "Finally a wholesaler who pairs traditional craftsmanship with modern luxury branding. Their 10-piece assorted boxes give us unbeatable margins and happy repeat customers.",
+    avatar: "/images/avatars/kiran.jpg",
   },
   {
     name: "Neha & Rohan Patel · Pune",
     role: "Gift Suite Buyers",
     quote:
       "Gifted the Sovereign Watch & 925 Silver Chain suite for an anniversary—the presentation chest and matching gold-ivory detailing were unforgettable.",
+    avatar: "/images/avatars/neha-rohan.jpg",
   },
   {
     name: "Swastik Bullion & Jewels · Indore",
     role: "Wholesale Distributor",
     quote:
       "Fast 24-hour insured parcel dispatch and consistent 925 hallmark purity across every single batch we have ordered.",
+    avatar: "/images/avatars/swastik.jpg",
   },
 ];
 
@@ -82,13 +94,24 @@ function ReviewCard({ review }: { review: ReviewItem }) {
         <p className="text-sm text-obsidian-700 leading-relaxed italic">
           &ldquo;{review.quote}&rdquo;
         </p>
-        <div className="pt-3 border-t border-ivory-200">
-          <p className="font-serif text-lg font-semibold text-obsidian-950">
-            {review.name}
-          </p>
-          <p className="text-[10px] uppercase tracking-[0.14em] text-gold-600 font-semibold mt-0.5">
-            {review.role}
-          </p>
+        <div className="pt-3 border-t border-ivory-200 flex items-center gap-3.5">
+          <div className="relative w-11 h-11 rounded-full overflow-hidden border border-gold-500/45 bg-ivory-200 shrink-0 shadow-sm">
+            <Image
+              src={assetSrc(review.avatar)}
+              alt={review.name}
+              fill
+              sizes="44px"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="font-serif text-lg font-semibold text-obsidian-950 leading-snug truncate">
+              {review.name}
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-gold-600 font-semibold mt-0.5 truncate">
+              {review.role}
+            </p>
+          </div>
         </div>
       </article>
     </div>
