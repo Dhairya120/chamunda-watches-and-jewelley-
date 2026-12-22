@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: chamunda-watch-and-jewellery
+    runtime: static
+    buildCommand: npm ci && NEXT_EXPORT=true npm run build
+    staticPublishPath: out
