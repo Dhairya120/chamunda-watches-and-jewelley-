@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Heart, ShoppingBag, Sparkles, Building2, Star } from "lucide-react";
 import { Product } from "@/types/store";
 import { useStore } from "@/context/StoreContext";
+import { assetSrc } from "@/lib/assets";
 
 interface ProductCardProps {
   product: Product;
@@ -40,7 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="relative aspect-square shrink-0 overflow-hidden bg-ivory-200">
         <Link href={`/product/${product.slug}`} className="block relative w-full h-full">
           <Image
-            src={primaryImg.src}
+            src={assetSrc(primaryImg.src)}
             alt={primaryImg.alt}
             fill
             sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 33vw"
@@ -50,7 +51,7 @@ export function ProductCard({ product }: ProductCardProps) {
           />
           {hoverImg && (
             <Image
-              src={hoverImg.src}
+              src={assetSrc(hoverImg.src)}
               alt={hoverImg.alt}
               fill
               sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 33vw"

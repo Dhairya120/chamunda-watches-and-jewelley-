@@ -22,6 +22,10 @@ import { SearchModal } from "@/components/SearchModal";
 import { ToastNotification } from "@/components/ToastNotification";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SiteLoader } from "@/components/SiteLoader";
+import { assetSrc } from "@/lib/assets";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://chamundawatchjewellery.com";
 
 export const viewport: Viewport = {
   themeColor: "#171C19",
@@ -30,7 +34,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chamundawatchjewellery.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Chamunda Watch & Jewellery",
     default: "Chamunda | Wholesaler — Luxury Watch & 925 Silver Jewellery",
@@ -73,8 +77,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/images/chamunda-monogram.png",
-    apple: "/images/chamunda-monogram.png",
+    icon: assetSrc("/images/chamunda-monogram.png"),
+    apple: assetSrc("/images/chamunda-monogram.png"),
   },
 };
 

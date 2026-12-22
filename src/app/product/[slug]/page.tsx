@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProductBySlug, PRODUCTS } from "@/data/products";
 import { ProductDetailClient } from "./ProductDetailClient";
+import { assetSrc } from "@/lib/assets";
 
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({
@@ -61,7 +62,7 @@ export default async function ProductDetailPage({
     name: product.name,
     sku: product.sku,
     description: product.shortDescription,
-    image: product.images.map((img) => img.src),
+    image: product.images.map((img) => assetSrc(img.src)),
     brand: {
       "@type": "Brand",
       name: "Chamunda Watch & Jewellery",

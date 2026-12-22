@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
+import { assetSrc } from "@/lib/assets";
 
 export function WholesaleClient() {
   const { addToCart, formatPrice, showToast } = useStore();
@@ -86,7 +87,7 @@ export function WholesaleClient() {
             <div className="rounded-3xl bg-obsidian-900 border border-gold-500/40 p-5 space-y-4">
               <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-ivory-200/15">
                 <Image
-                  src="/images/products/silver-chain-06.jpg"
+                  src={assetSrc("/images/products/silver-chain-06.jpg")}
                   alt="Chamunda sealed wholesale silver chain pouch"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -179,7 +180,7 @@ export function WholesaleClient() {
                       <div className="flex items-center gap-3">
                         <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-ivory-300 shrink-0">
                           <Image
-                            src={p.images[0].src}
+                            src={assetSrc(p.images[0].src)}
                             alt={p.name}
                             fill
                             sizes="48px"

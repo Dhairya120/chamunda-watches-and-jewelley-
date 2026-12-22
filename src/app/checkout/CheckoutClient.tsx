@@ -12,6 +12,7 @@ import {
   Building2,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetSrc } from "@/lib/assets";
 
 export function CheckoutClient() {
   const {
@@ -281,7 +282,7 @@ export function CheckoutClient() {
                     <div key={item.cartKey} className="flex items-center gap-3.5">
                       <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-ivory-200/20 shrink-0">
                         <Image
-                          src={item.image}
+                          src={assetSrc(item.image)}
                           alt={item.name}
                           fill
                           sizes="64px"

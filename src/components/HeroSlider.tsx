@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
+import { assetSrc } from "@/lib/assets";
 
 interface HeroSlide {
   id: "silver-chains" | "watches-kadas" | "wholesale-vault";
@@ -275,7 +276,7 @@ export function HeroSlider() {
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
             <div className="animate-hero-stagger-1 inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-ivory-50 border border-gold-500/45 text-obsidian-900 shadow-sm max-w-full">
               <Image
-                src="/images/chamunda-monogram.png"
+                src={assetSrc("/images/chamunda-monogram.png")}
                 alt="CW Monogram"
                 width={16}
                 height={16}
@@ -412,7 +413,7 @@ export function HeroSlider() {
                   </text>
                 </svg>
                 <Image
-                  src="/images/chamunda-monogram.png"
+                  src={assetSrc("/images/chamunda-monogram.png")}
                   alt=""
                   width={28}
                   height={28}
@@ -426,7 +427,7 @@ export function HeroSlider() {
                   <div className="p-1.5 sm:p-2 rounded-t-[130px] sm:rounded-t-[190px] rounded-b-2xl sm:rounded-b-[2rem] bg-ivory-50/85 border border-gold-500/50 luxury-card-shadow">
                     <div className="relative aspect-[4/5] rounded-t-[122px] sm:rounded-t-[180px] rounded-b-[1.1rem] sm:rounded-b-[1.6rem] overflow-hidden bg-ivory-200">
                       <Image
-                        src={activeSlide.mainImage.src}
+                        src={assetSrc(activeSlide.mainImage.src)}
                         alt={activeSlide.mainImage.alt}
                         fill
                         sizes="(max-width: 1024px) 58vw, 28vw"
@@ -473,7 +474,7 @@ export function HeroSlider() {
                     >
                       <div className="relative w-full h-full rounded-xl overflow-hidden">
                         <Image
-                          src={activeSlide.topSideImage.src}
+                          src={assetSrc(activeSlide.topSideImage.src)}
                           alt={activeSlide.topSideImage.alt}
                           fill
                           sizes="(max-width: 1024px) 42vw, 20vw"
@@ -496,7 +497,7 @@ export function HeroSlider() {
                     >
                       <div className="relative w-full h-full rounded-xl overflow-hidden">
                         <Image
-                          src={activeSlide.bottomSideImage.src}
+                          src={assetSrc(activeSlide.bottomSideImage.src)}
                           alt={activeSlide.bottomSideImage.alt}
                           fill
                           sizes="(max-width: 1024px) 42vw, 20vw"

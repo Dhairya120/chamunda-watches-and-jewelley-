@@ -20,6 +20,7 @@ import {
 import { Product } from "@/types/store";
 import { getTierUnitPriceInr, useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/ProductCard";
+import { assetSrc } from "@/lib/assets";
 
 export function ProductDetailClient({
   product,
@@ -87,7 +88,7 @@ export function ProductDetailClient({
           <div className="lg:col-span-6 space-y-4 lg:sticky lg:top-28">
             <div className="relative aspect-square rounded-3xl overflow-hidden border border-gold-500/35 bg-ivory-100 luxury-card-shadow">
               <Image
-                src={activeImg.src}
+                src={assetSrc(activeImg.src)}
                 alt={activeImg.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -119,7 +120,7 @@ export function ProductDetailClient({
                     }`}
                   >
                     <Image
-                      src={img.src}
+                      src={assetSrc(img.src)}
                       alt={img.caption}
                       fill
                       sizes="96px"

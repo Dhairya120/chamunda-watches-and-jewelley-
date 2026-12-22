@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Search, Sparkles, X } from "luci
 import { CATEGORIES, PRODUCTS } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { useOverlayBehavior } from "@/hooks/useOverlayBehavior";
+import { assetSrc } from "@/lib/assets";
 
 const QUICK_KEYWORDS = ["925 Silver", "Emerald", "Ivory Dial", "S-Hook", "Wholesale"];
 
@@ -327,7 +328,7 @@ export function SearchModal() {
                     >
                       <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-ivory-200 border border-ivory-300/70 mb-2.5">
                         <Image
-                          src={product.images[0].src}
+                          src={assetSrc(product.images[0].src)}
                           alt={product.name}
                           fill
                           sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 240px"

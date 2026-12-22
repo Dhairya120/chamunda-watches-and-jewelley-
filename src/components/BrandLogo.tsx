@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { assetSrc } from "@/lib/assets";
 
 interface BrandLogoProps {
   variant?: "dark" | "light";
@@ -31,7 +32,7 @@ export function BrandLogo({
       className={`inline-flex items-center shrink-0 select-none transition-opacity hover:opacity-90 ${className}`}
     >
       <Image
-        src={src}
+        src={assetSrc(src)}
         alt="Chamunda Wholesaler Watch & Jewellery"
         width={720}
         height={163}

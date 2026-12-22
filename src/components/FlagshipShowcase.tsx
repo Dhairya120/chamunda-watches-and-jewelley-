@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { getTierUnitPriceInr, useStore } from "@/context/StoreContext";
+import { assetSrc } from "@/lib/assets";
 
 export function FlagshipShowcase() {
   const flagship = PRODUCTS[0];
@@ -58,7 +59,7 @@ export function FlagshipShowcase() {
           <div className="lg:col-span-6 flex flex-col gap-3">
             <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 rounded-3xl overflow-hidden border border-gold-500/40 bg-ivory-50 luxury-card-shadow">
               <Image
-                src={activeImg.src}
+                src={assetSrc(activeImg.src)}
                 alt={activeImg.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -92,7 +93,7 @@ export function FlagshipShowcase() {
                     aria-label={`View ${img.caption}`}
                   >
                     <Image
-                      src={img.src}
+                      src={assetSrc(img.src)}
                       alt={img.caption}
                       fill
                       sizes="96px"

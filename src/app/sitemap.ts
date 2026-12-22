@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/products";
 
-const BASE_URL = "https://chamundawatchjewellery.com";
+export const dynamic = "force-static";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://chamundawatchjewellery.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [

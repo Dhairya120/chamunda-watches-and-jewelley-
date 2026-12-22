@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Award, Gem, ShieldCheck, ArrowRight } from "lucide-react";
+import { assetSrc } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Craft & Heritage",
@@ -32,7 +33,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5 flex justify-center">
             <div className="p-8 rounded-3xl bg-ivory-50 border border-gold-400/50 shadow-2xl">
               <Image
-                src="/images/chamunda-logo.png"
+                src={assetSrc("/images/chamunda-logo.png")}
                 alt="Chamunda Luxury Watch & Jewellery Official Crest"
                 width={960}
                 height={351}
@@ -81,7 +82,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center rounded-3xl bg-ivory-100 border border-ivory-300 p-6 sm:p-10">
           <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-gold-500/35">
             <Image
-              src="/images/products/silver-chain-02.jpg"
+              src={assetSrc("/images/products/silver-chain-02.jpg")}
               alt="Chamunda 925 Silver Chain on Travertine Marble"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

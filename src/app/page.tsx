@@ -13,6 +13,7 @@ import { FlagshipShowcase } from "@/components/FlagshipShowcase";
 import { HouseStandardsSection } from "@/components/HouseStandardsSection";
 import { PartnerReviewsSection } from "@/components/PartnerReviewsSection";
 import { Reveal } from "@/components/Reveal";
+import { assetSrc } from "@/lib/assets";
 
 const MARQUEE_ITEMS = [
   "BIS 925 Hallmarked Sterling Silver",
@@ -71,7 +72,7 @@ export default function HomePage() {
                 className="btn-luxury-sheen group block relative aspect-[4/5] rounded-3xl overflow-hidden border border-ivory-300 luxury-card-shadow hover:luxury-card-shadow-hover hover:border-gold-400 hover:-translate-y-2 transition-all duration-500 bg-ivory-100"
               >
                 <Image
-                  src={cat.image}
+                  src={assetSrc(cat.image)}
                   alt={cat.name}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -138,7 +139,7 @@ export default function HomePage() {
             <div className="h-full rounded-3xl bg-ivory-100/80 border border-ivory-300 overflow-hidden luxury-card-shadow hover:luxury-card-shadow-hover hover:-translate-y-1 transition-all duration-500">
               <div className="relative aspect-square overflow-hidden">
                 <Image
-                  src="/images/products/silver-chain-05.jpg"
+                  src={assetSrc("/images/products/silver-chain-05.jpg")}
                   alt="Precision S-hook clasp and diamond-cut links studio detail"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -164,7 +165,7 @@ export default function HomePage() {
             <div className="h-full rounded-3xl bg-ivory-100/80 border border-ivory-300 overflow-hidden luxury-card-shadow hover:luxury-card-shadow-hover hover:-translate-y-1 transition-all duration-500">
               <div className="relative aspect-square overflow-hidden">
                 <Image
-                  src="/images/products/silver-chain-03.jpg"
+                  src={assetSrc("/images/products/silver-chain-03.jpg")}
                   alt="Silver Chain showcased against rich deep emerald silk"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -190,7 +191,7 @@ export default function HomePage() {
             <div className="h-full rounded-3xl bg-ivory-100/80 border border-ivory-300 overflow-hidden luxury-card-shadow hover:luxury-card-shadow-hover hover:-translate-y-1 transition-all duration-500">
               <div className="relative aspect-square overflow-hidden">
                 <Image
-                  src="/images/products/watch-ivory-dial.jpg"
+                  src={assetSrc("/images/products/watch-ivory-dial.jpg")}
                   alt="Alabaster Ivory Dial Watch matched to Chamunda palette"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"

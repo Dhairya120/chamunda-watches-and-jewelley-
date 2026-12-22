@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { LuxuryEmptyCrest, LuxurySideDrawer } from "./LuxurySideDrawer";
+import { assetSrc } from "@/lib/assets";
 
 export function CartDrawer() {
   const {
@@ -163,7 +164,7 @@ export function CartDrawer() {
                   className="relative w-20 h-20 rounded-xl overflow-hidden border border-ivory-300 shrink-0 bg-ivory-200 group"
                 >
                   <Image
-                    src={item.image}
+                    src={assetSrc(item.image)}
                     alt={item.name}
                     fill
                     sizes="80px"

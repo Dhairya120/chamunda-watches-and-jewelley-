@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetSrc } from "@/lib/assets";
 
 interface ChamundaLoaderCrestProps {
   variant?: "dark" | "light";
@@ -42,7 +43,7 @@ export function ChamundaLoaderCrest({
           className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-gold-300/25 to-transparent animate-overlay-beam"
         />
         <Image
-          src={logoSrc}
+          src={assetSrc(logoSrc)}
           alt="Chamunda Wholesaler Watch & Jewellery"
           width={720}
           height={163}

@@ -6,6 +6,7 @@ import { ArrowRight, Heart, ShoppingBag, Trash2 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { PRODUCTS } from "@/data/products";
 import { LuxuryEmptyCrest, LuxurySideDrawer } from "./LuxurySideDrawer";
+import { assetSrc } from "@/lib/assets";
 
 export function WishlistDrawer() {
   const {
@@ -104,7 +105,7 @@ export function WishlistDrawer() {
                 className="relative w-20 h-20 rounded-xl overflow-hidden border border-ivory-300 shrink-0 group"
               >
                 <Image
-                  src={product.images[0].src}
+                  src={assetSrc(product.images[0].src)}
                   alt={product.name}
                   fill
                   sizes="80px"
